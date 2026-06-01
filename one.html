@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Explorer</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f4f4f4;
+        padding: 30px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .movies {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .movie-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    .movie-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .movie-card img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+    }
+
+    .movie-card-content {
+        padding: 15px;
+    }
+
+    .movie-card h3 {
+        margin-bottom: 10px;
+        color: #222;
+    }
+
+    .movie-card p {
+        color: #666;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .modal-content {
+        background: white;
+        width: 100%;
+        max-width: 700px;
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .modal img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+
+    .details {
+        padding: 20px;
+    }
+
+    .details h2 {
+        margin-bottom: 10px;
+    }
+
+    .details p {
+        margin-bottom: 8px;
+        line-height: 1.6;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        background: crimson;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎬 Movie Explorer</h1>
+
+    <div class="movies" id="movieList"></div>
+</div>
+
+<div class="modal" id="movieModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">✕</button>
+        <img id="modalImage" src="" alt="">
+        <div class="details">
+            <h2 id="modalTitle"></h2>
+            <p><strong>Year:</strong> <span id="modalYear"></span></p>
+            <p><strong>Director:</strong> <span id="modalDirector"></span></p>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+const movies = [
+{
+    id: 1,
+    title: "Inception",
+    year: 2010,
+    director: "Christopher Nolan",
+    description: "A skilled thief enters people's dreams to steal secrets and is offered a chance to erase his criminal history.",
+    image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800"
+},
+{
+    id: 2,
+    title: "Interstellar",
+    year: 2014,
+    director: "Christopher Nolan",
+    description: "A team of explorers travel through a wormhole in space in an attempt to save humanity.",
+    image: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800"
+},
+{
+    id: 3,
+    title: "The Matrix",
+    year: 1999,
+    director: "The Wachowskis",
+    description: "A computer hacker learns that reality is a simulation and joins a rebellion against intelligent machines.",
+    image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=800"
+},
+{
+    id: 4,
+    title: "Avatar",
+    year: 2009,
+    director: "James Cameron",
+    description: "A marine on an alien planet becomes torn between following orders and protecting a new world.",
+    image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800"
+}
+];
+
+const movieList = document.getElementById("movieList");
+
+movies.forEach(movie => {
+    const card = document.createElement("div");
+    card.className = "movie-card";
+
+    card.innerHTML = `
+        <img src="${movie.image}" alt="${movie.title}">
+        <div class="movie-card-content">
+            <h3>${movie.title}</h3>
+            <p>${movie.year}</p>
+        </div>
+    `;
+
+    card.addEventListener("click", () => showMovie(movie));
+
+    movieList.appendChild(card);
+});
+
+function showMovie(movie) {
+    document.getElementById("modalTitle").textContent = movie.title;
+    document.getElementById("modalYear").textContent = movie.year;
+    document.getElementById("modalDirector").textContent = movie.director;
+    document.getElementById("modalDescription").textContent = movie.description;
+    document.getElementById("modalImage").src = movie.image;
+
+    document.getElementById("movieModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("movieModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("movieModal");
+    if (event.target === modal) {
+        closeModal();
+    }
+};
+</script>
+
+</body>
+</html>
